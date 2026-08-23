@@ -10,7 +10,7 @@ enum Subscription: string
     case etika = 'etika';
     case C5 = 'C5';
     case C10 = 'C10';
-    case CIlimited = 'CIlimited';
+    case C20 = 'C20';
 
     public function label(): string
     {
@@ -21,7 +21,7 @@ enum Subscription: string
             self::etika => 'CONTABILIDADE PARA IGREJAS',
             self::C5 => 'C5 - 5 LICENÇAS',
             self::C10 => 'C10 - 10 LICENÇAS',
-            self::CIlimited => 'CI - 20 LICENÇAS',
+            self::C20 => 'C20 - 20 LICENÇAS',
         };
     }
 }

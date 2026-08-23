@@ -11,7 +11,7 @@ class CheckExpiredCounterSubscriptions extends Command
 {
     protected $signature = 'counter-subscriptions:check-expired';
 
-    protected $description = 'Verifica assinaturas de contador (C5/C10/CIlimited) vencidas e revoga as licenças Básicas concedidas por eles';
+    protected $description = 'Verifica assinaturas de contador (C5/C10/C20) vencidas e revoga as licenças Básicas concedidas por eles';
 
     public function handle(CounterLicenseService $counterLicenseService)
     {

@@ -20,7 +20,7 @@ class CounterSubscriptionsSeeder extends Seeder
         );
 
         Subscription::updateOrCreate(
-            ['name' => 'CIlimited'],
+            ['name' => 'C20'],
             ['price' => 799.99, 'type' => 'counter', 'client_limit' => 20],
         );
     }
