@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Repositories\NotificationRepository;
 use App\Services\CounterLicenseService;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -19,7 +20,7 @@ class CheckExpiredCounterSubscriptions extends Command
         $now = Carbon::now($timezone);
         $sevenDaysLater = $now->copy()->addDays(7)->toDateString();
 
-        $notificationRepo = app(\App\Repositories\NotificationRepository::class);
+        $notificationRepo = app(NotificationRepository::class);
 
         /*
         | 1️⃣ Aviso: faltam 7 dias

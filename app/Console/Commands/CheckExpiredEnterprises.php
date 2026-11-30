@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Repositories\NotificationRepository;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,7 @@ class CheckExpiredEnterprises extends Command
             return;
         }
 
-        $notificationRepo = app(\App\Repositories\NotificationRepository::class);
+        $notificationRepo = app(NotificationRepository::class);
 
         /*
         | 1️⃣ Aviso: faltam 7 dias

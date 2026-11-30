@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Enterprise;
 use App\Models\SettingsCounter;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class SettingsCounterSeeder extends Seeder
 {
@@ -17,7 +18,7 @@ class SettingsCounterSeeder extends Seeder
 
             if (! $exists) {
                 SettingsCounter::create([
-                    'id' => \Illuminate\Support\Str::uuid(),
+                    'id' => Str::uuid(),
                     'enterprise_id' => $enterprise->id,
                     'allow_add_user' => 1,
                     'allow_edit_user' => 1,
