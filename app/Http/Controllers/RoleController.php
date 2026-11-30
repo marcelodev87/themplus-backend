@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Repositories\RoleRepository;
 use App\Rules\RoleRule;
 use App\Services\RoleService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -35,7 +36,7 @@ class RoleController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os cargos: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -60,7 +61,7 @@ class RoleController
 
             Log::error('Erro ao registrar cargo: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -85,7 +86,7 @@ class RoleController
 
             Log::error('Erro ao atualizar cargo: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -111,7 +112,7 @@ class RoleController
 
             Log::error('Erro ao deletar cargo: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

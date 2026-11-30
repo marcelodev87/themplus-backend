@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Repositories\RelationshipRepository;
 use App\Rules\RelationshipRule;
 use App\Services\RelationshipService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -35,7 +36,7 @@ class RelationshipController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as relações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -61,7 +62,7 @@ class RelationshipController
 
             Log::error('Erro ao registrar relação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -87,7 +88,7 @@ class RelationshipController
 
             Log::error('Erro ao atualizar relação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -122,7 +123,7 @@ class RelationshipController
 
             Log::error('Erro ao deletar relação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

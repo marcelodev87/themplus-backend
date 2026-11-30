@@ -8,6 +8,7 @@ use App\Helpers\NotificationsHelper;
 use App\Helpers\RegisterHelper;
 use App\Repositories\AccountRepository;
 use App\Services\AccountService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -36,7 +37,7 @@ class AccountController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as contas: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -68,7 +69,7 @@ class AccountController
 
             Log::error('Erro ao registrar conta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -116,7 +117,7 @@ class AccountController
 
             Log::error('Erro ao realizar transferência: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -150,7 +151,7 @@ class AccountController
 
             Log::error('Erro ao atualizar conta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -183,7 +184,7 @@ class AccountController
 
             Log::error('Erro ao reativar conta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -217,7 +218,7 @@ class AccountController
 
             Log::error('Erro ao deletar conta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

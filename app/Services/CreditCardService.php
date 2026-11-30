@@ -31,7 +31,7 @@ class CreditCardService
         $this->rule->create($request);
         $subscription = $this->subscriptionRepository->findById($request->subscriptionID);
 
-        $available = explode(',', env('SUBSCRIPTIONS_AVAILABLE', ''));
+        $available = explode(',', config('app.subscriptions_available', ''));
 
         if (! in_array($subscription->name, $available)) {
             throw new \Exception('Assinatura não permitida');

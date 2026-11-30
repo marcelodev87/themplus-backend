@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Repositories\CellMemberRepository;
 use App\Rules\CellMemberRule;
 use App\Services\CellMemberService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -44,7 +45,7 @@ class CellMemberController
 
             Log::error('Erro ao registrar membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -67,7 +68,7 @@ class CellMemberController
 
             Log::error('Erro ao remover membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

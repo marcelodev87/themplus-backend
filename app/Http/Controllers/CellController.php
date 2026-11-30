@@ -6,6 +6,7 @@ use App\Helpers\EnterpriseHelper;
 use App\Repositories\CellRepository;
 use App\Rules\CellRule;
 use App\Services\CellService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -35,7 +36,7 @@ class CellController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as células: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -59,7 +60,7 @@ class CellController
 
             Log::error('Erro ao registrar célula: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -83,7 +84,7 @@ class CellController
 
             Log::error('Erro ao atualizar célula: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -109,7 +110,7 @@ class CellController
 
             Log::error('Erro ao deletar célula: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

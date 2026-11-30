@@ -6,6 +6,7 @@ use App\Repositories\EnterpriseRepository;
 use App\Repositories\NotificationRepository;
 use App\Rules\UserRule;
 use App\Services\UserService;
+use App\Support\ApiError;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,7 @@ class UserController
         } catch (\Exception $e) {
             Log::error('Erro ao logar com usuário: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -115,7 +116,7 @@ class UserController
 
             Log::error('Erro ao registrar usuário: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -128,7 +129,7 @@ class UserController
         } catch (\Exception $e) {
             Log::error('Erro ao solicitar redefinição de senha: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -141,7 +142,7 @@ class UserController
         } catch (\Exception $e) {
             Log::error('Erro ao verificar código: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -165,7 +166,7 @@ class UserController
 
             Log::error('Erro ao redefinir senha do usuário atual: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -193,7 +194,7 @@ class UserController
 
             Log::error('Erro ao atualizar dados do usuário atual: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -220,7 +221,7 @@ class UserController
 
             Log::error('Erro ao atualizar senha do usuário atual: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

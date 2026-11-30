@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Rules\FeedbackRule;
 use App\Services\FeedbackService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -40,7 +41,7 @@ class FeedbackController
 
             Log::error('Erro ao enviar mensagem: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

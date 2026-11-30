@@ -14,6 +14,7 @@ use App\Repositories\UserRepository;
 use App\Rules\ReportRule;
 use App\Services\MovementService;
 use App\Services\ReportService;
+use App\Support\ApiError;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -76,7 +77,7 @@ class ReportController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar relatório do cliente: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -100,7 +101,7 @@ class ReportController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar detalhes do relatório do cliente: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -136,7 +137,7 @@ class ReportController
             DB::rollBack();
             Log::error('Erro ao finalizar relatório do cliente: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -176,7 +177,7 @@ class ReportController
             DB::rollBack();
             Log::error('Erro ao reverter relatório para não verificado do cliente: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -212,7 +213,7 @@ class ReportController
             DB::rollBack();
             Log::error('Erro ao reverter relatório para não verificado do cliente: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -226,7 +227,7 @@ class ReportController
             $movementActual = $this->movementRepository->findById($id);
 
             if ($movementActual->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $movementActual->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $movementActual->receipt);
                 Storage::disk('s3')->delete($oldFilePath);
             }
 
@@ -272,7 +273,7 @@ class ReportController
 
             Log::error('Erro ao deletar movimentação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -329,7 +330,7 @@ class ReportController
 
             Log::error('Erro ao atualizar movimentação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 

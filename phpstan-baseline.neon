@@ -1,0 +1,493 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: app/Helpers/PreRegistrationConfigHelper.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between bool and 1 will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Helpers/PreRegistrationConfigHelper.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\CellMemberController\:\:\$rule is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/CellMemberController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$enterprise\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Controllers/EnterpriseController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\FeedController\:\:\$notificationRepository is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/FeedController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\MinistryController\:\:\$enterpriseRepository is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Http/Controllers/MinistryController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\MovementAnalyzeController\:\:\$financialRepository is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/MovementAnalyzeController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\MovementAnalyzeController\:\:\$movementRepository is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/MovementAnalyzeController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\MovementAnalyzeController\:\:\$userRepository is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/MovementAnalyzeController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$enterprise\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Controllers/NetworkController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\RegisterController\:\:\$userRepository is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/RegisterController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\ResourceController\:\:\$enterpriseRepository is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/ResourceController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\ResourceController\:\:\$rule is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/ResourceController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\ResourceController\:\:\$service is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/ResourceController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\RoleController\:\:\$enterpriseRepository is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Http/Controllers/RoleController.php
+
+		-
+			message: '#^Variable \$register might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Http/Controllers/SchedulingController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\UserController\:\:\$rule is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/UserController.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Http/Middleware/CheckTokenExpiration.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AccountResource\:\:\$account_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AccountResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AccountResource\:\:\$agency_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AccountResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AccountResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AccountResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AccountResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AccountResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AccountSelect\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AccountSelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AccountSelect\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AccountSelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryPanelResource\:\:\$code_credit\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryPanelResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryPanelResource\:\:\$code_debt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryPanelResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryPanelResource\:\:\$default\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryPanelResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryPanelResource\:\:\$enterprise\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryPanelResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryPanelResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryPanelResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryPanelResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryPanelResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryPanelResource\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryPanelResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$alert\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategorySelect\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategorySelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategorySelect\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategorySelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\EnterpriseCoupons\\CouponEnterpriseResource\:\:\$coupons\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Http/Resources/EnterpriseCoupons/CouponEnterpriseResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\EnterpriseCoupons\\CouponEnterpriseResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/EnterpriseCoupons/CouponEnterpriseResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\EnterpriseCoupons\\EnterpriseCouponListResource\:\:\$account_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/EnterpriseCoupons/EnterpriseCouponListResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\EnterpriseCoupons\\EnterpriseCouponListResource\:\:\$agency_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/EnterpriseCoupons/EnterpriseCouponListResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\EnterpriseCoupons\\EnterpriseCouponListResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/EnterpriseCoupons/EnterpriseCouponListResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\EnterpriseCoupons\\EnterpriseCouponListResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/EnterpriseCoupons/EnterpriseCouponListResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$address_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$cep\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$city\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$complement\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$cpf\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$date_birth\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$education\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$email_professional\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$marital_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$naturalness\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$neighborhood\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$phone_professional\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$profession\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MemberChurchResource\:\:\$uf\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MemberChurchResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OfficeResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OfficeResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OfficeResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OfficeResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OfficeResource\:\:\$users\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OfficeResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\SubscriptionResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/SubscriptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\SubscriptionResource\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/SubscriptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserOptionsResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserOptionsResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserOptionsResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserOptionsResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$created_by\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$department\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$department_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$enterprise_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Method App\\Repositories\\PaymentInfoRepository\:\:findById\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: app/Repositories/PaymentInfoRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\PaymentInfoRepository\:\:findByUserId\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: app/Repositories/PaymentInfoRepository.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 11
+			path: app/Services/RegisterTextService.php

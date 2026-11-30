@@ -6,6 +6,7 @@ use App\Repositories\FinancialMovementReceiptRepository;
 use App\Repositories\FinancialRepository;
 use App\Rules\FinancialMovementReceiptRule;
 use App\Services\FinancialMovementReceiptService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -41,7 +42,7 @@ class FinancialReceiptController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todos os arquivos: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -69,7 +70,7 @@ class FinancialReceiptController
 
             Log::error('Erro ao anexar arquivo á entrega: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -93,7 +94,7 @@ class FinancialReceiptController
 
             Log::error('Erro ao deletar anexo: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

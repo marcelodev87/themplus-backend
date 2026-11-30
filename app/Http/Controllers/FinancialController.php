@@ -10,6 +10,7 @@ use App\Repositories\FinancialRepository;
 use App\Repositories\MovementRepository;
 use App\Repositories\OrderRepository;
 use App\Services\FinancialService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -56,7 +57,7 @@ class FinancialController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as entregas: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -70,7 +71,7 @@ class FinancialController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as observações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -103,7 +104,7 @@ class FinancialController
 
             Log::error('Erro ao realizar entrega: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

@@ -10,6 +10,7 @@ use App\Http\Resources\CategoryPanelResource;
 use App\Repositories\CategoryRepository;
 use App\Rules\CategoryRule;
 use App\Services\CategoryService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -41,7 +42,7 @@ class CategoryController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as categorias: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -59,7 +60,7 @@ class CategoryController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as categorias: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -84,7 +85,7 @@ class CategoryController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar categorias com base nos filtros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -117,7 +118,7 @@ class CategoryController
 
             Log::error('Erro ao registrar categoria: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -136,7 +137,7 @@ class CategoryController
         } catch (\Exception $e) {
             Log::error('Erro ao atualizar código de categoria: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -171,7 +172,7 @@ class CategoryController
 
             Log::error('Erro ao atualizar categoria: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -204,7 +205,7 @@ class CategoryController
 
             Log::error('Erro ao reativar categoria: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -240,7 +241,7 @@ class CategoryController
 
             Log::error('Erro ao deletar categoria: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

@@ -7,6 +7,7 @@ use App\Helpers\NotificationsHelper;
 use App\Http\Resources\AccountSelect;
 use App\Repositories\AccountRepository;
 use App\Repositories\DashboardRepository;
+use App\Support\ApiError;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -51,7 +52,7 @@ class DashboardController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar informações para o dashboard: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -93,7 +94,7 @@ class DashboardController
         } catch (\Exception $e) {
             Log::error('Erro ao gerar PDF do dashboard: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

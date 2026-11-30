@@ -10,6 +10,7 @@ use App\Repositories\SubscriptionRepository;
 use App\Services\CreditCardService;
 use App\Services\PixService;
 use App\Services\SubscriptionService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -49,7 +50,7 @@ class SubscriptionController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar as assinaturas: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -76,7 +77,7 @@ class SubscriptionController
             DB::rollBack();
             Log::error('Erro ao fazer pagamento com cartão de crédito: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -149,7 +150,7 @@ class SubscriptionController
             DB::rollBack();
             Log::error('Erro ao atualizar a assinatura do teste gratuito: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -169,7 +170,7 @@ class SubscriptionController
             DB::rollBack();
             Log::error('Erro ao buscar QRCode e copia e cola do pix: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

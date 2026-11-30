@@ -8,6 +8,7 @@ use App\Helpers\RegisterHelper;
 use App\Repositories\DepartmentRepository;
 use App\Rules\DepartmentRule;
 use App\Services\DepartmentService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -39,7 +40,7 @@ class DepartmentController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os departamentos: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -72,7 +73,7 @@ class DepartmentController
 
             Log::error('Erro ao registrar departamento: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -105,7 +106,7 @@ class DepartmentController
 
             Log::error('Erro ao atualizar departamento: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -141,7 +142,7 @@ class DepartmentController
 
             Log::error('Erro ao deletar departamento: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

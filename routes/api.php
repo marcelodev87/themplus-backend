@@ -33,15 +33,15 @@ use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/login', [UserController::class, 'login']);
-Route::post('/register', [UserController::class, 'register']);
-Route::post('/reset', [UserController::class, 'reset']);
-Route::post('/verify', [UserController::class, 'verify']);
-Route::post('/newPassword', [UserController::class, 'resetPassword']);
-Route::get('/active-pre-registration/{id}', [PreRegistrationConfigController::class, 'check']);
-Route::post('/create-pre-registration', [PreRegistrationController::class, 'store']);
-Route::post('/enterprise/get-api', [EnterpriseController::class, 'getByAPI']);
-Route::post('/enterprise/store-api', [EnterpriseController::class, 'storeByAPI']);
+Route::post('/login', [UserController::class, 'login'])->middleware('throttle:login');
+Route::post('/register', [UserController::class, 'register'])->middleware('throttle:auth-public');
+Route::post('/reset', [UserController::class, 'reset'])->middleware('throttle:auth-sensitive');
+Route::post('/verify', [UserController::class, 'verify'])->middleware('throttle:auth-sensitive');
+Route::post('/newPassword', [UserController::class, 'resetPassword'])->middleware('throttle:auth-sensitive');
+Route::get('/active-pre-registration/{id}', [PreRegistrationConfigController::class, 'check'])->middleware('throttle:public-api');
+Route::post('/create-pre-registration', [PreRegistrationController::class, 'store'])->middleware('throttle:public-api');
+Route::post('/enterprise/get-api', [EnterpriseController::class, 'getByAPI'])->middleware('throttle:public-api');
+Route::post('/enterprise/store-api', [EnterpriseController::class, 'storeByAPI'])->middleware('throttle:public-api');
 
 // ENDPOINTS PARA INTERGRAÇÃO COM WHATSAPP
 // Route::prefix('external')->group(function () {

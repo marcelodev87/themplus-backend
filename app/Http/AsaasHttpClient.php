@@ -3,10 +3,19 @@
 namespace App\Http;
 
 use Exception;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
 class AsaasHttpClient
 {
+    private const TIMEOUT_SECONDS = 15;
+
+    private const CONNECT_TIMEOUT_SECONDS = 5;
+
+    private const RETRIES = 2;
+
+    private const RETRY_DELAY_MS = 300;
+
     private string $token;
 
     private string $baseUrl;
@@ -19,11 +28,30 @@ class AsaasHttpClient
 
     private function request(string $method, string $uri, array $data = [])
     {
-        $response = Http::withHeaders([
+        $request = Http::withHeaders([
             'accept' => 'application/json',
             'content-type' => 'application/json',
             'access_token' => $this->token,
-        ])->{$method}($this->baseUrl.$uri, $data);
+        ])
+            ->timeout(self::TIMEOUT_SECONDS)
+            ->connectTimeout(self::CONNECT_TIMEOUT_SECONDS);
+
+        // Só repete requisições idempotentes e apenas quando a conexão falhou.
+        // POST/PUT nunca são repetidos para não duplicar cobranças.
+        if (in_array($method, ['get', 'delete'], true)) {
+            $request = $request->retry(
+                self::RETRIES,
+                self::RETRY_DELAY_MS,
+                fn ($exception) => $exception instanceof ConnectionException,
+                throw: false,
+            );
+        }
+
+        try {
+            $response = $request->{$method}($this->baseUrl.$uri, $data);
+        } catch (ConnectionException) {
+            throw new Exception('Não foi possível comunicar com o Asaas no momento. Tente novamente em instantes.');
+        }
 
         $json = $response->json();
         if ($response->failed() || isset($json['errors'])) {
@@ -44,9 +72,9 @@ class AsaasHttpClient
         return $this->request('get', $uri);
     }
 
-    public function put(string $uri)
+    public function put(string $uri, array $data = [])
     {
-        return $this->request('put', $uri);
+        return $this->request('put', $uri, $data);
     }
 
     public function delete(string $uri)

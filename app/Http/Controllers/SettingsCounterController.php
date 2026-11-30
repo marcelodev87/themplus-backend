@@ -9,6 +9,7 @@ use App\Repositories\FinancialRepository;
 use App\Repositories\OrderRepository;
 use App\Repositories\SettingsCounterRepository;
 use App\Rules\SettingsCounterRule;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -44,7 +45,7 @@ class SettingsCounterController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar as configurações de contabilidade: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -97,7 +98,7 @@ class SettingsCounterController
 
             Log::error('Erro ao atualizar configurações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

@@ -16,6 +16,7 @@ use App\Repositories\UserRepository;
 use App\Rules\CpfCnpjRule;
 use App\Rules\EnterpriseRule;
 use App\Services\EnterpriseService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -67,7 +68,7 @@ class EnterpriseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as filiais: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -83,7 +84,7 @@ class EnterpriseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar dados da assinatura: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -92,14 +93,11 @@ class EnterpriseController
         try {
             $coupons = $this->enterpriseHasCouponRepository->getAllByEnterprise($request->user()->enterprise_id);
 
-            // $teste = DB::connection('external')->table('users')->get();
-            dd($coupons);
-
             return response()->json(['coupons' => CouponEnterpriseResource::collection($coupons)], 200);
         } catch (\Exception $e) {
             Log::error('Erro ao buscar cupons: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -116,7 +114,7 @@ class EnterpriseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar cupons vinculados: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -142,7 +140,7 @@ class EnterpriseController
             DB::rollBack();
             Log::error('Erro ao aplicar cupom: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -166,7 +164,7 @@ class EnterpriseController
 
             Log::error('Erro ao remover cupom: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -187,7 +185,7 @@ class EnterpriseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as opções de visualização de organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -220,7 +218,7 @@ class EnterpriseController
 
             Log::error('Erro ao registrar filial: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -245,7 +243,7 @@ class EnterpriseController
 
             Log::error('Erro ao registrar organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -269,7 +267,7 @@ class EnterpriseController
 
             $status = $e->getCode() ?: 500;
 
-            return response()->json(['message' => $e->getMessage()], $status);
+            return response()->json(['message' => ApiError::message($e)], $status);
         }
     }
 
@@ -304,7 +302,7 @@ class EnterpriseController
 
             $status = $e->getCode() ?: 500;
 
-            return response()->json(['message' => $e->getMessage()], $status);
+            return response()->json(['message' => ApiError::message($e)], $status);
         }
     }
 
@@ -346,7 +344,7 @@ class EnterpriseController
 
             Log::error('Erro ao trocar visão : '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -375,7 +373,7 @@ class EnterpriseController
 
             Log::error('Erro ao atualizar visualização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -389,7 +387,7 @@ class EnterpriseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar dados da organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -402,7 +400,7 @@ class EnterpriseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar dados da organização de contabilidade: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -416,7 +414,7 @@ class EnterpriseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar dados da organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -446,7 +444,7 @@ class EnterpriseController
 
             Log::error('Erro ao atualizar organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -484,7 +482,7 @@ class EnterpriseController
 
             Log::error('Erro ao atualizar código interno da organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -514,7 +512,7 @@ class EnterpriseController
 
             Log::error('Erro ao remover organização de contabilidade: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -547,7 +545,7 @@ class EnterpriseController
 
             Log::error('Erro ao deletar filial: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -571,7 +569,7 @@ class EnterpriseController
 
             Log::error('Erro ao deletar organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }
