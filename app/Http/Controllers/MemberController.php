@@ -14,6 +14,7 @@ use App\Repositories\SettingsCounterRepository;
 use App\Repositories\UserRepository;
 use App\Rules\UserRule;
 use App\Services\UserService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -58,7 +59,7 @@ class MemberController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os membros da organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -75,7 +76,7 @@ class MemberController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar dados do perfil '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -90,7 +91,7 @@ class MemberController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as notificações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -109,7 +110,7 @@ class MemberController
         } catch (\Exception $e) {
             Log::error('Erro ao marcar notificação como lida: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -128,7 +129,7 @@ class MemberController
         } catch (\Exception $e) {
             Log::error('Erro ao marcar todas as notificações como lida: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -142,7 +143,7 @@ class MemberController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os membros da organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -155,7 +156,7 @@ class MemberController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar dados do usuário: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -195,7 +196,7 @@ class MemberController
 
             Log::error('Erro ao registrar membro da organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -230,7 +231,7 @@ class MemberController
 
             Log::error('Erro ao registrar membro da organização: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -264,7 +265,7 @@ class MemberController
 
             Log::error('Erro ao registrar membro da filial: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -309,7 +310,7 @@ class MemberController
 
             Log::error('Erro ao atualizar dados do membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -343,7 +344,7 @@ class MemberController
 
             Log::error('Erro ao atualizar dados do membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -378,7 +379,7 @@ class MemberController
 
             Log::error('Erro ao atualizar dados do membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -411,7 +412,7 @@ class MemberController
 
             Log::error('Erro ao deletar membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -432,7 +433,7 @@ class MemberController
 
             Log::error('Erro ao deletar notificação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -465,7 +466,7 @@ class MemberController
 
             Log::error('Erro ao deletar membro pela contabilidade: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

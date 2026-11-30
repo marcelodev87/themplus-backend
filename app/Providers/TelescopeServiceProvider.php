@@ -52,11 +52,18 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
      * Register the Telescope gate.
      *
      * This gate determines who can access Telescope in non-local environments.
+     * Outside "local" only authenticated users listed in TELESCOPE_ALLOWED_EMAILS
+     * can open the dashboard; the environment alone is never enough.
      */
     protected function gate(): void
     {
-        Gate::define('viewTelescope', function ($user) {
-            return app()->environment(['local', 'development']);
+        Gate::define('viewTelescope', function ($user = null) {
+            if (app()->environment('local')) {
+                return true;
+            }
+
+            return $user !== null
+                && in_array($user->email, config('telescope.allowed_emails', []), true);
         });
     }
 }

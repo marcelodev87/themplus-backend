@@ -19,6 +19,7 @@ use App\Repositories\CategoryRepository;
 use App\Repositories\SchedulingRepository;
 use App\Rules\SchedulingRule;
 use App\Services\SchedulingService;
+use App\Support\ApiError;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -74,7 +75,7 @@ class SchedulingController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os agendamentos: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -95,7 +96,7 @@ class SchedulingController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar agendamentos com base nos filtros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -153,7 +154,7 @@ class SchedulingController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar informações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -207,7 +208,7 @@ class SchedulingController
 
             Log::error('Erro ao registrar agendamento: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -258,7 +259,7 @@ class SchedulingController
 
             Log::error('Erro ao atualizar agendamento: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -314,7 +315,7 @@ class SchedulingController
 
             Log::error('Erro ao finalizar agendamento: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -327,7 +328,7 @@ class SchedulingController
 
             $schedulingActual = $this->repository->findById($id);
             if ($schedulingActual->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $schedulingActual->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $schedulingActual->receipt);
                 Storage::disk('s3')->delete($oldFilePath);
             }
 
@@ -353,7 +354,7 @@ class SchedulingController
 
             Log::error('Erro ao deletar agendamento: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

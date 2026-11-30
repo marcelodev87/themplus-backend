@@ -6,6 +6,7 @@ use App\Repositories\CategoryRepository;
 use App\Repositories\EnterpriseRepository;
 use App\Rules\AlertRule;
 use App\Services\AlertService;
+use App\Support\ApiError;
 use Illuminate\Support\Facades\Log;
 
 class ResourceController
@@ -35,7 +36,7 @@ class ResourceController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as categorias: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

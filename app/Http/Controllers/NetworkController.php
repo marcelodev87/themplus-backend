@@ -6,6 +6,7 @@ use App\Helpers\EnterpriseHelper;
 use App\Repositories\NetworkRepository;
 use App\Rules\NetworkRule;
 use App\Services\NetworkService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -36,7 +37,7 @@ class NetworkController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as redes: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -64,7 +65,7 @@ class NetworkController
 
             Log::error('Erro ao registrar rede: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -92,7 +93,7 @@ class NetworkController
 
             Log::error('Erro ao atualizar rede: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -121,7 +122,7 @@ class NetworkController
 
             Log::error('Erro ao deletar rede: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

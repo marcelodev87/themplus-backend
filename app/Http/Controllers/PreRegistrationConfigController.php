@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Repositories\PreRegistrationConfigRepository;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -25,7 +26,7 @@ class PreRegistrationConfigController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar configurações do formulário de membros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -85,7 +86,7 @@ class PreRegistrationConfigController
             Log::error('Erro ao atualizar configuração do formulário de membros: '.$e->getMessage());
 
             return response()->json([
-                'message' => $e->getMessage(),
+                'message' => ApiError::message($e),
             ], 500);
         }
     }

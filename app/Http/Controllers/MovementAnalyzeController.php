@@ -13,6 +13,7 @@ use App\Repositories\MovementRepository;
 use App\Repositories\UserRepository;
 use App\Rules\MovementAnalyzeRule;
 use App\Services\MovementAnalyzeService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -65,7 +66,7 @@ class MovementAnalyzeController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as pré-movimentações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -87,7 +88,7 @@ class MovementAnalyzeController
             Log::error('Erro ao registrar pré-movimentação: '.$e->getMessage());
             $status = $e->getCode() ? $e->getCode() : 500;
 
-            return response()->json(['message' => $e->getMessage()], $status);
+            return response()->json(['message' => ApiError::message($e)], $status);
         }
     }
 
@@ -112,7 +113,7 @@ class MovementAnalyzeController
             Log::error('Erro ao buscar informações de contas e categorias: '.$e->getMessage());
             $status = $e->getCode() ? $e->getCode() : 500;
 
-            return response()->json(['message' => $e->getMessage()], $status);
+            return response()->json(['message' => ApiError::message($e)], $status);
         }
     }
 
@@ -140,7 +141,7 @@ class MovementAnalyzeController
 
             $status = $e->getCode() ? $e->getCode() : 500;
 
-            return response()->json(['message' => $e->getMessage()], $status);
+            return response()->json(['message' => ApiError::message($e)], $status);
         }
     }
 
@@ -170,7 +171,7 @@ class MovementAnalyzeController
 
             Log::error('Erro ao atualizar pré-movimentação com alerta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -208,7 +209,7 @@ class MovementAnalyzeController
 
             Log::error('Erro ao validar pré-movimentação : '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -232,7 +233,7 @@ class MovementAnalyzeController
 
             Log::error('Erro ao deletar pré-movimentação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

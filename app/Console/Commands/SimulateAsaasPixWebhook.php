@@ -17,8 +17,8 @@ class SimulateAsaasPixWebhook extends Command
         $pixQrCodeId = $this->argument('pixQrCodeId');
 
         $externalReference =
-                'user_'.env('USER_ID_SIMULATE_PAYMENT_ASAAS').
-                '|subscription_'.env('SUBSCRIPTION_ID_SIMULATE_PAYMENT_ASAAS').
+                'user_'.config('app.simulate_payment_user_id').
+                '|subscription_'.config('app.simulate_payment_subscription_id').
                 '|month_1';
 
         $payload = [
@@ -85,14 +85,14 @@ class SimulateAsaasPixWebhook extends Command
         ];
 
         if (app()->environment('local')) {
-            $ngrokDomain = env('NGROK_DOMAIN');
+            $ngrokDomain = config('app.ngrok_domain');
             $url = "https://{$ngrokDomain}/api/webhook-asaas/";
         } else {
             $url = rtrim(config('app.url'), '/').'/api/webhook-asaas/';
         }
 
         $response = Http::withHeaders([
-            'asaas-access-token' => env('ASAAS_WEBHOOK_TOKEN'),
+            'asaas-access-token' => config('app.asaas_webhook_token'),
             'Content-Type' => 'application/json',
         ])->post($url, $payload);
 

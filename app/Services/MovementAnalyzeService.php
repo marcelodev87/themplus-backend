@@ -70,7 +70,7 @@ class MovementAnalyzeService
         $fileUrl = null;
 
         if ($request->hasFile('file')) {
-            $env = env('APP_ENV');
+            $env = config('app.env');
 
             $folder = match ($env) {
                 'local' => 'receipts-local',
@@ -184,7 +184,7 @@ class MovementAnalyzeService
                 throw new \Exception('O limite de arquivo PDF é até 2mb');
             }
 
-            $env = env('APP_ENV');
+            $env = config('app.env');
 
             $folder = match ($env) {
                 'local' => 'receipts-local',

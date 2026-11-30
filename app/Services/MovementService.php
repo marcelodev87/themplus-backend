@@ -49,7 +49,7 @@ class MovementService
         $fileUrl = null;
 
         if ($request->hasFile('file')) {
-            $env = env('APP_ENV');
+            $env = config('app.env');
 
             $folder = match ($env) {
                 'local' => 'receipts-local',
@@ -154,7 +154,7 @@ class MovementService
             if ($request->hasFile("movements.$index.receipt")) {
                 $file = $request->file("movements.$index.receipt");
 
-                $folder = match (env('APP_ENV')) {
+                $folder = match (config('app.env')) {
                     'local' => 'receipts-local',
                     'development' => 'receipts-development',
                     'production' => 'receipts-production',
@@ -332,7 +332,7 @@ class MovementService
         } elseif (! $request->hasFile('file')) {
             $data['receipt'] = null;
             if ($movement && $movement->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $movement->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $movement->receipt);
                 if ($oldFilePath) {
                     Storage::disk('s3')->delete($oldFilePath);
                 }
@@ -341,12 +341,12 @@ class MovementService
             return $data;
         } else {
             if ($movement && $movement->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $movement->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $movement->receipt);
                 if ($oldFilePath) {
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
-            $env = env('APP_ENV');
+            $env = config('app.env');
             $folder = match ($env) {
                 'local' => 'receipts-local',
                 'development' => 'receipts-development',

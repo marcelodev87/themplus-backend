@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\NotificationsHelper;
 use App\Repositories\CounterClientLicenseRepository;
 use App\Services\CounterLicenseService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -37,7 +38,7 @@ class CounterLicenseController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar uso de licenças do contador: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -62,7 +63,7 @@ class CounterLicenseController
             DB::rollBack();
             Log::error('Erro ao conceder licença: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 422);
+            return response()->json(['message' => ApiError::message($e)], 422);
         }
     }
 
@@ -87,7 +88,7 @@ class CounterLicenseController
             DB::rollBack();
             Log::error('Erro ao revogar licença: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 422);
+            return response()->json(['message' => ApiError::message($e)], 422);
         }
     }
 }

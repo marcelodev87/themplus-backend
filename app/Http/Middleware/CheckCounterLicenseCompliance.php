@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Services\CounterLicenseService;
+use App\Support\ApiError;
 use Closure;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,7 @@ class CheckCounterLicenseCompliance
         try {
             app(CounterLicenseService::class)->checkCompliance($user->enterprise_id);
         } catch (\Exception $e) {
-            abort(403, $e->getMessage());
+            abort(403, ApiError::message($e));
         }
 
         return $next($request);

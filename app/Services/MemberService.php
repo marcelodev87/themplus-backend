@@ -189,7 +189,7 @@ class MemberService
             $member = $this->repository->findById($request->input('id'));
 
             if ($member->image_url) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $member->image_url);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $member->image_url);
                 Storage::disk('s3')->delete($oldFilePath);
 
                 $this->repository->update($request->input('id'), ['image_url' => null]);
@@ -200,7 +200,7 @@ class MemberService
 
             $fileUrl = null;
 
-            $env = env('APP_ENV');
+            $env = config('app.env');
 
             $folder = match ($env) {
                 'local' => 'receipts-local',

@@ -37,4 +37,12 @@ return [
     'asaas_api_key' => env('ASAAS_API_KEY'),
     'asaas_url' => env('ASAAS_URL'),
     'asaas_adress_key' => env('ASAAS_ADDRESS_KEY'),
+
+    // Planos liberados para pagamento com cartão (ids separados por vírgula).
+    'subscriptions_available' => env('SUBSCRIPTIONS_AVAILABLE', ''),
+
+    // Usados só pelo comando simulate:asaas-pix-webhook (desenvolvimento).
+    'simulate_payment_user_id' => env('USER_ID_SIMULATE_PAYMENT_ASAAS'),
+    'simulate_payment_subscription_id' => env('SUBSCRIPTION_ID_SIMULATE_PAYMENT_ASAAS'),
+    'ngrok_domain' => env('NGROK_DOMAIN'),
 ];

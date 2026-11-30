@@ -7,6 +7,7 @@ use App\Models\PreRegistration;
 use App\Repositories\PreRegistrationRelationshipRepository;
 use App\Repositories\PreRegistrationRepository;
 use App\Rules\PreRegistrationRule;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -35,7 +36,7 @@ class PreRegistrationController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar pré-registros de membros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -103,7 +104,7 @@ class PreRegistrationController
 
             Log::error('Erro ao solicitar : '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -128,7 +129,7 @@ class PreRegistrationController
 
             Log::error('Erro ao deletar pré-registro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

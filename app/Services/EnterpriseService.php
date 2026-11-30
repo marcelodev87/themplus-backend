@@ -15,6 +15,7 @@ use App\Repositories\SubscriptionRepository;
 use App\Repositories\UserRepository;
 use App\Rules\CpfCnpjRule;
 use App\Rules\EnterpriseRule;
+use App\Support\ApiError;
 use Illuminate\Support\Facades\Hash;
 
 class EnterpriseService
@@ -49,7 +50,7 @@ class EnterpriseService
         CategoryRepository $categoryRepository,
         EnterpriseHasCouponRepository $enterpriseHasCouponRepository,
         CouponExternalRepository $couponExternalRepository,
-        \App\Services\CounterLicenseService $counterLicenseService
+        CounterLicenseService $counterLicenseService
     ) {
         $this->rule = $rule;
         $this->repository = $repository;
@@ -161,7 +162,7 @@ class EnterpriseService
             try {
                 $this->counterLicenseService->grant($request->user()->enterprise_id, $enterprise->id);
             } catch (\Exception $e) {
-                $grantError = $e->getMessage();
+                $grantError = ApiError::message($e);
             }
         }
 

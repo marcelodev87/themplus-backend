@@ -19,6 +19,7 @@ use App\Repositories\MovementAnalyzeRepository;
 use App\Repositories\MovementRepository;
 use App\Rules\MovementRule;
 use App\Services\MovementService;
+use App\Support\ApiError;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -91,7 +92,7 @@ class MovementController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as movimentações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -149,7 +150,7 @@ class MovementController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as movimentações do membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -174,7 +175,7 @@ class MovementController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar movimentações com base nos filtros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -280,7 +281,7 @@ class MovementController
 
             Log::error('Erro ao registrar movimentação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -302,7 +303,7 @@ class MovementController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar informações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -317,6 +318,7 @@ class MovementController
             );
 
             $movements = $this->service->create($request);
+            $register = null;
             foreach ($movements as $movement) {
                 $movementData = $this->repository->findByIdWithRelations($movement->id);
 
@@ -358,7 +360,7 @@ class MovementController
 
             Log::error('Erro ao registrar movimentação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -412,7 +414,7 @@ class MovementController
 
             Log::error('Erro ao atualizar movimentação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -447,7 +449,7 @@ class MovementController
 
             Log::error('Erro ao salvar observação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -469,7 +471,7 @@ class MovementController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os vínculos: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -483,7 +485,7 @@ class MovementController
             $movementActual = $this->repository->findById($id);
 
             if ($movementActual->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $movementActual->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $movementActual->receipt);
                 Storage::disk('s3')->delete($oldFilePath);
             }
 
@@ -510,7 +512,7 @@ class MovementController
 
             Log::error('Erro ao deletar movimentação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

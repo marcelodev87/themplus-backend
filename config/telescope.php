@@ -7,6 +7,12 @@ return [
 
     'enabled' => env('TELESCOPE_ENABLED', true),
 
+    /*
+    | E-mails (separados por vírgula) autorizados a abrir o dashboard fora do
+    | ambiente "local". Vazio = ninguém além do ambiente local.
+    */
+    'allowed_emails' => array_values(array_filter(array_map('trim', explode(',', (string) env('TELESCOPE_ALLOWED_EMAILS', ''))))),
+
     'domain' => env('TELESCOPE_DOMAIN'),
 
     'path' => env('TELESCOPE_PATH', 'telescope'),

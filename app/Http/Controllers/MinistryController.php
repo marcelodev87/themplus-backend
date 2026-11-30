@@ -6,6 +6,7 @@ use App\Helpers\EnterpriseHelper;
 use App\Repositories\MinistryRepository;
 use App\Rules\MinistryRule;
 use App\Services\MinistryService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -37,7 +38,7 @@ class MinistryController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os ministérios: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -63,7 +64,7 @@ class MinistryController
 
             Log::error('Erro ao registrar ministério: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -89,7 +90,7 @@ class MinistryController
 
             Log::error('Erro ao atualizar ministério: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -115,7 +116,7 @@ class MinistryController
 
             Log::error('Erro ao deletar ministério: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

@@ -7,6 +7,7 @@ use App\Helpers\NotificationsHelper;
 use App\Repositories\RegisterRepository;
 use App\Repositories\UserRepository;
 use App\Rules\RegisterRule;
+use App\Support\ApiError;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -38,7 +39,7 @@ class RegisterController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os registros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -58,7 +59,7 @@ class RegisterController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os registros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -606,7 +607,7 @@ class RegisterController
                 $value = number_format($parts[0], 2, ',', '.');
                 $type = $parts[1];
                 $accountName = $parts[2];
-                $accountNumber = $parts[3 === '' ? 'Não definido' : $parts[3]];
+                $accountNumber = $parts[3] === '' ? 'Não definido' : $parts[3];
                 $accountAgency = $parts[4] === '' ? 'Não definido' : $parts[4];
                 $category = $parts[5];
                 $dateMovement = Carbon::createFromFormat('Y-m-d', $parts[6])->startOfDay()->format('d/m/Y');

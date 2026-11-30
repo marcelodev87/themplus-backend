@@ -7,6 +7,7 @@ use App\Repositories\CategoryRepository;
 use App\Repositories\EnterpriseRepository;
 use App\Rules\AlertRule;
 use App\Services\AlertService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -38,7 +39,7 @@ class AlertController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as categorias: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -63,7 +64,7 @@ class AlertController
 
             Log::error('Erro ao registrar alerta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -93,7 +94,7 @@ class AlertController
 
             Log::error('Erro ao atualizar categoria com alerta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -117,7 +118,7 @@ class AlertController
 
             Log::error('Erro ao deletar alerta: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

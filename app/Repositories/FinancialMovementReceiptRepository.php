@@ -45,7 +45,7 @@ class FinancialMovementReceiptRepository
 
         foreach ($receipts as $receipt) {
             if ($receipt->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $receipt->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $receipt->receipt);
                 Storage::disk('s3')->delete($oldFilePath);
             }
         }

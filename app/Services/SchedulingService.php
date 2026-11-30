@@ -36,7 +36,7 @@ class SchedulingService
         $fileUrl = null;
 
         if ($request->hasFile('file')) {
-            $env = env('APP_ENV');
+            $env = config('app.env');
 
             $folder = match ($env) {
                 'local' => 'receipts-local',
@@ -119,7 +119,7 @@ class SchedulingService
         } elseif (! $request->hasFile('file')) {
             $data['receipt'] = null;
             if ($scheduling && $scheduling->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $scheduling->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $scheduling->receipt);
                 if ($oldFilePath) {
                     Storage::disk('s3')->delete($oldFilePath);
                 }
@@ -128,12 +128,12 @@ class SchedulingService
             return $data;
         } else {
             if ($scheduling && $scheduling->receipt) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $scheduling->receipt);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $scheduling->receipt);
                 if ($oldFilePath) {
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
-            $env = env('APP_ENV');
+            $env = config('app.env');
             $folder = match ($env) {
                 'local' => 'receipts-local',
                 'development' => 'receipts-development',

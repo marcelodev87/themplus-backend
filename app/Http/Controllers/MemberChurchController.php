@@ -8,6 +8,7 @@ use App\Http\Resources\MemberChurchResource;
 use App\Repositories\MemberRepository;
 use App\Rules\MemberRule;
 use App\Services\MemberService;
+use App\Support\ApiError;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -43,7 +44,7 @@ class MemberChurchController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os membros: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -56,7 +57,7 @@ class MemberChurchController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -81,7 +82,7 @@ class MemberChurchController
         } catch (\Exception $e) {
             Log::error('Erro ao exportar certificado: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -109,7 +110,7 @@ class MemberChurchController
         } catch (\Exception $e) {
             Log::error('Erro ao exportar carteiras: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -148,7 +149,7 @@ class MemberChurchController
 
             Log::error('Erro ao atualizar dados do membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -175,7 +176,7 @@ class MemberChurchController
 
             Log::error('Erro ao registrar membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -200,7 +201,7 @@ class MemberChurchController
 
             Log::error('Erro ao atualizar membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -213,7 +214,7 @@ class MemberChurchController
 
             $member = $this->repository->findById($id);
             if ($member && $member->image_url) {
-                $oldFilePath = str_replace(env('AWS_URL').'/', '', $member->image_url);
+                $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $member->image_url);
                 Storage::disk('s3')->delete($oldFilePath);
             }
 
@@ -232,7 +233,7 @@ class MemberChurchController
 
             Log::error('Erro ao deletar membro: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -256,7 +257,7 @@ class MemberChurchController
 
             Log::error('Erro ao deletar relação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

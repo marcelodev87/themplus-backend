@@ -12,6 +12,7 @@ use App\Repositories\OrderRepository;
 use App\Repositories\SettingsCounterRepository;
 use App\Rules\OrderRule;
 use App\Services\OrderService;
+use App\Support\ApiError;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -76,7 +77,7 @@ class OrderController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os vínculos: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -92,7 +93,7 @@ class OrderController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as solicitações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -107,7 +108,7 @@ class OrderController
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas as solicitações: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -145,7 +146,7 @@ class OrderController
 
             Log::error('Erro ao enviar solicitação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -180,7 +181,7 @@ class OrderController
 
             Log::error('Erro ao atualizar solicitação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -222,7 +223,7 @@ class OrderController
 
             Log::error('Erro ao Aceitar/Rejeitar solicitação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -257,7 +258,7 @@ class OrderController
 
             Log::error('Erro ao deletar solicitação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 
@@ -291,7 +292,7 @@ class OrderController
 
             Log::error('Erro ao deletar solicitação: '.$e->getMessage());
 
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => ApiError::message($e)], 500);
         }
     }
 }

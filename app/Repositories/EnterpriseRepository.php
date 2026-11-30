@@ -117,7 +117,7 @@ class EnterpriseRepository
             $movements = DB::table('movements')->where('enterprise_id', $id)->get();
             foreach ($movements as $movement) {
                 if ($movement->receipt) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $movement->receipt);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $movement->receipt);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
@@ -127,7 +127,7 @@ class EnterpriseRepository
             $schedulings = DB::table('schedulings')->where('enterprise_id', $id)->get();
             foreach ($schedulings as $scheduling) {
                 if ($scheduling->receipt) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $scheduling->receipt);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $scheduling->receipt);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
@@ -137,7 +137,7 @@ class EnterpriseRepository
             $financial_receipts = DB::table('financial_movements_receipts')->where('enterprise_id', $id)->get();
             foreach ($financial_receipts as $fr) {
                 if ($fr->receipt) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $fr->receipt);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $fr->receipt);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
@@ -208,7 +208,7 @@ class EnterpriseRepository
             $members = DB::table('members')->where('enterprise_id', $id)->get();
             foreach ($members as $mb) {
                 if ($mb->image_url) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $mb->image_url);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $mb->image_url);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
@@ -234,7 +234,7 @@ class EnterpriseRepository
                 $movements = DB::table('movements')->where('enterprise_id', $office->id)->get();
                 foreach ($movements as $movement) {
                     if ($movement->receipt) {
-                        $oldFilePath = str_replace(env('AWS_URL').'/', '', $movement->receipt);
+                        $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $movement->receipt);
                         Storage::disk('s3')->delete($oldFilePath);
                     }
                 }
@@ -244,7 +244,7 @@ class EnterpriseRepository
                 $schedulings = DB::table('schedulings')->where('enterprise_id', $office->id)->get();
                 foreach ($schedulings as $scheduling) {
                     if ($scheduling->receipt) {
-                        $oldFilePath = str_replace(env('AWS_URL').'/', '', $scheduling->receipt);
+                        $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $scheduling->receipt);
                         Storage::disk('s3')->delete($oldFilePath);
                     }
                 }
@@ -254,7 +254,7 @@ class EnterpriseRepository
                 $financial_receipts = DB::table('financial_movements_receipts')->where('enterprise_id', $office->id)->get();
                 foreach ($financial_receipts as $fr) {
                     if ($fr->receipt) {
-                        $oldFilePath = str_replace(env('AWS_URL').'/', '', $fr->receipt);
+                        $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $fr->receipt);
                         Storage::disk('s3')->delete($oldFilePath);
                     }
                 }
@@ -324,7 +324,7 @@ class EnterpriseRepository
                 $members = DB::table('members')->where('enterprise_id', $office->id)->get();
                 foreach ($members as $mb) {
                     if ($mb->image_url) {
-                        $oldFilePath = str_replace(env('AWS_URL').'/', '', $mb->image_url);
+                        $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $mb->image_url);
                         Storage::disk('s3')->delete($oldFilePath);
                     }
                 }
@@ -338,7 +338,7 @@ class EnterpriseRepository
             $movements = DB::table('movements')->where('enterprise_id', $id)->get();
             foreach ($movements as $movement) {
                 if ($movement->receipt) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $movement->receipt);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $movement->receipt);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
@@ -348,7 +348,7 @@ class EnterpriseRepository
             $schedulings = DB::table('schedulings')->where('enterprise_id', $id)->get();
             foreach ($schedulings as $scheduling) {
                 if ($scheduling->receipt) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $scheduling->receipt);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $scheduling->receipt);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
@@ -358,7 +358,7 @@ class EnterpriseRepository
             $financial_receipts = DB::table('financial_movements_receipts')->where('enterprise_id', $id)->get();
             foreach ($financial_receipts as $fr) {
                 if ($fr->receipt) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $fr->receipt);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $fr->receipt);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }
@@ -428,7 +428,7 @@ class EnterpriseRepository
             $members = DB::table('members')->where('enterprise_id', $id)->get();
             foreach ($members as $mb) {
                 if ($mb->image_url) {
-                    $oldFilePath = str_replace(env('AWS_URL').'/', '', $mb->image_url);
+                    $oldFilePath = str_replace(config('filesystems.disks.s3.url').'/', '', $mb->image_url);
                     Storage::disk('s3')->delete($oldFilePath);
                 }
             }

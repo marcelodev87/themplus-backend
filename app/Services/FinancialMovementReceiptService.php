@@ -28,7 +28,7 @@ class FinancialMovementReceiptService
         $fileUrl = null;
 
         if ($request->hasFile('file')) {
-            $env = env('APP_ENV');
+            $env = config('app.env');
 
             $folder = match ($env) {
                 'local' => 'receipts-local',
