@@ -19,7 +19,11 @@ class RegisterRepository
         return $this->model->all();
     }
 
-    public function getAllByEnterprise($enterpriseId, $period)
+    /**
+     * Sem $perPage devolve a coleção completa (comportamento original).
+     * Com $perPage devolve um paginador, do mais recente para o mais antigo.
+     */
+    public function getAllByEnterprise($enterpriseId, $period, ?int $perPage = null)
     {
         $query = $this->model->with('user', 'enterprise')
             ->where('enterprise_id', $enterpriseId);
@@ -50,6 +54,10 @@ class RegisterRepository
 
             default:
                 throw new \InvalidArgumentException("Período inválido: $period");
+        }
+
+        if ($perPage !== null) {
+            return $query->orderByDesc('created_at')->orderBy('id')->paginate($perPage);
         }
 
         return $query->get();

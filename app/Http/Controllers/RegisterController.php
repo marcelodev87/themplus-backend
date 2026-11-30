@@ -8,7 +8,9 @@ use App\Repositories\RegisterRepository;
 use App\Repositories\UserRepository;
 use App\Rules\RegisterRule;
 use App\Support\ApiError;
+use App\Support\Pagination;
 use Carbon\Carbon;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -47,15 +49,22 @@ class RegisterController
     {
         try {
             $enterpriseId = $request->user()->view_enterprise_id;
-            $registers = $this->repository->getAllByEnterprise($enterpriseId, $period);
+            $registers = $this->repository->getAllByEnterprise($enterpriseId, $period, Pagination::perPage($request));
             $filledData = EnterpriseHelper::filledData($enterpriseId);
             $notifications = NotificationsHelper::getNoRead($request->user()->id);
 
-            return response()->json([
+            $response = [
                 'registers' => $this->treatRegister($registers),
                 'notifications' => $notifications,
                 'filled_data' => $filledData,
-            ], 200);
+            ];
+
+            // Só presente quando o cliente pediu paginação (?per_page=)
+            if ($registers instanceof LengthAwarePaginator) {
+                $response['meta'] = Pagination::meta($registers);
+            }
+
+            return response()->json($response, 200);
         } catch (\Exception $e) {
             Log::error('Erro ao buscar todas os registros: '.$e->getMessage());
 
