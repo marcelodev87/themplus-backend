@@ -1,11 +1,11 @@
 services:
     laravel.test:
         build:
-            context: "./vendor/laravel/sail/runtimes/8.3"
+            context: "./vendor/laravel/sail/runtimes/8.5"
             dockerfile: Dockerfile
             args:
                 WWWGROUP: "${WWWGROUP}"
-        image: "sail-8.3/app"
+        image: "sail-8.5/app"
         extra_hosts:
             - "host.docker.internal:host-gateway"
         ports:
@@ -20,7 +20,7 @@ services:
             IGNITION_LOCAL_SITES_PATH: "${PWD}"
         volumes:
             - ".:/var/www/html"
-            - "./xdebug.ini:/etc/php/8.3/cli/conf.d/20-xdebug.ini"
+            - "./xdebug.ini:/etc/php/8.5/cli/conf.d/20-xdebug.ini"
         networks:
             - themplus-network
         depends_on:
