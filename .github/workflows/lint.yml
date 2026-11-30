@@ -2,6 +2,11 @@ name: Fix Code Style
 
 on: [push]
 
+# O passo "Commit linted files" faz push do estilo corrigido; sem esta permissão
+# o GITHUB_TOKEN é somente leitura e o workflow falha com 403.
+permissions:
+  contents: write
+
 jobs:
   lint:
     runs-on: ubuntu-latest
