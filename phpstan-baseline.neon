@@ -61,12 +61,6 @@ parameters:
 			path: app/Http/Controllers/NetworkController.php
 
 		-
-			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
-			identifier: argument.type
-			count: 11
-			path: app/Http/Controllers/RegisterController.php
-
-		-
 			message: '#^Property App\\Http\\Controllers\\RegisterController\:\:\$userRepository is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
@@ -491,3 +485,9 @@ parameters:
 			identifier: arguments.count
 			count: 1
 			path: app/Repositories/PaymentInfoRepository.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 11
+			path: app/Services/RegisterTextService.php
